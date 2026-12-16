@@ -48,10 +48,14 @@ jobs:
         run: npm run lint
 
       - name: Testes (Vitest)
-        run: npm test
+        run: npm run test:coverage
 
       - name: Build (Vite)
         run: npm run build
+      - name: Performance budget + frescor (onda 12)
+        run: |
+          npm run perf-budget
+          npm run check:frescor
 
   fuzz:
     name: Fuzzing (A46)

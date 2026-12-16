@@ -45,3 +45,25 @@ Camadas enumeradas linha a linha: evidência, N/A por superfície inexistente ou
 | 39 | Regras de negócio | Limiares do veredito declarados (ROI 150%, payback 6 meses) e testados nas bordas |
 | 40 | Datas/fuso | Mês AAAA-MM validado e formatado pt-BR em teste; sem fuso (mês fechado) |
 | 41 | Impressão | CSS @media print para painel/conta |
+
+## Elevação onda 12 — piso v2.28 não-visual (16/12/2026)
+
+Sem tocar interface/design (frente de design serializa por repo; HEAD
+remoto relido antes do push). Ferramenta real, ratchet medido:
+
+- Coverage com threshold bloqueante no CI (`npm run test:coverage`,
+  @vitest/coverage-v8): medido linhas 100 / funções 100 / branches 80,82 / statements 94,97;
+  thresholds {'lines': 95, 'functions': 95, 'branches': 75, 'statements': 90} (ratchet; meta linhas/funções ≥90,
+  branches ≥85, subir a cada passada).
+- Mutação dirigida (`scripts/mutation-check.mjs`, workflow semanal
+  `mutacao.yml`, actions por SHA + actions.lock): 3 mutantes nomeados
+  nos módulos críticos, break 100% — mortos localmente 3/3.
+- Performance budget (`scripts/perf-budget.mjs` no CI): medido
+  50582 bytes, budget 58170 bytes (+15% ratchet).
+- Frescor: frescor com mecanismo (`scripts/check-frescor.mjs` + workflow semanal `frescor-dados.yml`, validade registrada em `scripts/frescor-dados.json`).
+- innerHTML seguro + monolito ≤800: guarda executável na suíte
+  (`tests/elevacao-guard.test.js`), zero atribuição dinâmica.
+- Axe/regressão visual/design: fora desta onda não-visual (frente de
+  design), sem declarar conformidade visual aqui.
+- Snapshot local sincronizado com o HEAD final (clone com .git em
+  ~/workspace/github-repos/agente-paga-conta, HEAD conferido = remoto).
