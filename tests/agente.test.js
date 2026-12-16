@@ -147,7 +147,7 @@ describe('comparativo, simulação e exportações', () => {
     expect(md).not.toContain('[clique](javascript:');
     expect(md).toContain('\\[clique\\]');
     expect(md).not.toContain('**ignore');
-    expect(escaparMarkdown('# título | a & b')).toBe('\# título \| a &amp; b');
+    expect(escaparMarkdown('# título | a & b')).toBe('\\# título \\| a &amp; b');
   });
   it('textoSeguro recusa CPF em dígitos fullwidth (NFKC)', () => {
     expect(textoSeguro('cliente １２３.４５６.７８９-０９')).toBeNull();
