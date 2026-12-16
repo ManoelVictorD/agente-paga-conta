@@ -1,0 +1,84 @@
+/* Agente Paga Conta — identidade própria: livro-caixa de PME.
+   Papel quadriculado quente, tinta verde-garrafa, carimbo de veredito
+   (verde escalar / âmbar-terra manter / vermelho cortar), números em
+   mono tabular. Nada de navy/teal/âmbar de marca alheia, nada genérico. */
+:root{
+  --papel:#FAF6EA; --papel2:#F3EDD8; --tinta:#1C2419; --verde:#0F5132;
+  --verde2:#177245; --lima:#7FB069; --carimbo-vermelho:#B3261E;
+  --carimbo-terra:#9A5B13; --linha:#D8CFB4; --cartao:#FFFDF4;
+  --sombra:0 2px 0 rgba(28,36,25,.12),0 10px 28px rgba(28,36,25,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--tinta);font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;
+  background:
+    linear-gradient(rgba(15,81,50,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(15,81,50,.045) 1px,transparent 1px),
+    var(--papel);
+  background-size:28px 28px,28px 28px,auto}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;color:var(--verde)}
+h1{font-size:clamp(1.9rem,4.5vw,3rem);margin:.2em 0}
+h2{font-size:1.45rem;margin:1.4em 0 .5em;border-bottom:3px double var(--linha);padding-bottom:.25em}
+h3{font-size:1.1rem;margin:.4em 0}
+a{color:var(--verde2);font-weight:600}
+.topo{background:var(--verde);color:#F5F1DE;position:sticky;top:0;z-index:5;box-shadow:var(--sombra)}
+.topo .interno{max-width:1120px;margin:auto;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;padding:.7rem 1rem}
+.marca{color:#fff;text-decoration:none;font-family:Georgia,serif;font-size:1.3rem;font-weight:700}
+.marca small{display:block;font:600 .68rem/1.2 "Segoe UI",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#BFE3CB}
+.topo nav{display:flex;gap:1rem;margin-left:auto}
+.topo nav a{color:#EAF4E4;text-decoration:none}
+.topo nav a:hover{text-decoration:underline}
+.selo{border:1.5px dashed #BFE3CB;border-radius:999px;padding:.2rem .7rem;font-size:.78rem;font-weight:700}
+main{max-width:1120px;margin:auto;padding:1.2rem 1rem 3rem}
+.hero{background:var(--cartao);border:1.5px solid var(--linha);border-left:8px solid var(--verde);
+  border-radius:14px;padding:1.4rem 1.6rem;box-shadow:var(--sombra)}
+.hero .dado{font-size:1.05rem}
+.hero .dado strong{color:var(--carimbo-vermelho)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1.2rem 0}
+.kpi{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1rem;box-shadow:var(--sombra)}
+.kpi .rotulo{font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5B6650}
+.kpi .valor{font:700 1.7rem/1.2 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--verde)}
+.kpi .valor.negativo{color:var(--carimbo-vermelho)}
+.kpi .nota{font-size:.85rem;color:#5B6650}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.cartao{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--sombra);position:relative}
+.cartao h3{padding-right:7.5rem}
+.carimbo{position:absolute;top:.9rem;right:.9rem;transform:rotate(6deg);
+  border:3px solid currentColor;border-radius:8px;padding:.12rem .55rem;
+  font:800 .82rem/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.92}
+.carimbo.escalar{color:var(--verde2)} .carimbo.manter{color:var(--carimbo-terra)}
+.carimbo.cortar{color:var(--carimbo-vermelho)} .carimbo.sem-dados{color:#6B7280}
+.meta{font-size:.9rem;color:#46523E}
+.conta{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.92rem;
+  background:var(--papel2);border:1px dashed var(--linha);border-radius:10px;padding:.7rem .9rem;margin:.7rem 0}
+.conta div{display:flex;justify-content:space-between;gap:1rem}
+.conta .total{border-top:2px solid var(--verde);margin-top:.35rem;padding-top:.35rem;font-weight:700}
+.negativo{color:var(--carimbo-vermelho)} .positivo{color:var(--verde2)}
+.barra{height:14px;background:var(--papel2);border:1px solid var(--linha);border-radius:999px;overflow:hidden;margin:.3rem 0 .8rem}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--lima))}
+.barra i.neg{background:linear-gradient(90deg,var(--carimbo-vermelho),#E0655F)}
+table{width:100%;border-collapse:collapse;background:var(--cartao);border:1.5px solid var(--linha);border-radius:12px;overflow:hidden}
+th,td{padding:.55rem .7rem;text-align:right;border-bottom:1px solid var(--linha);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{background:var(--verde);color:#F5F1DE;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
+form{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--sombra);margin:1rem 0}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem}
+label{display:block;font-weight:700;font-size:.88rem}
+label small{display:block;font-weight:400;color:#5B6650}
+input,select,textarea{width:100%;margin-top:.3rem;padding:.55rem .65rem;border:1.5px solid var(--linha);
+  border-radius:9px;background:#fff;font:inherit;color:var(--tinta)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(127,176,105,.55);border-color:var(--verde2)}
+button,.botao{display:inline-block;margin:.8rem .5rem 0 0;padding:.6rem 1.1rem;border:0;border-radius:999px;
+  background:var(--verde);color:#fff;font:700 .95rem "Segoe UI",system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button:hover,.botao:hover{background:var(--verde2)}
+button.secundario,.botao.secundario{background:transparent;color:var(--verde);border:2px solid var(--verde)}
+button.perigo{background:transparent;color:var(--carimbo-vermelho);border:2px solid var(--carimbo-vermelho)}
+.erro{background:#FDECEA;border:1.5px solid var(--carimbo-vermelho);border-radius:10px;padding:.8rem 1rem}
+.aviso{background:#FFF6DE;border:1.5px dashed var(--carimbo-terra);border-radius:10px;padding:.8rem 1rem}
+.rodape{border-top:3px double var(--linha);padding:1.2rem 1rem 2.4rem;text-align:center;color:#46523E;font-size:.92rem}
+#toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--tinta);color:#F5F1DE;
+  padding:.7rem 1.2rem;border-radius:999px;font-weight:700;transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
+#toast.mostrar{transform:translate(-50%,0)}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:start}
+@media (max-width:640px){.cartao h3{padding-right:0}.carimbo{position:static;display:inline-block;margin:.4rem 0}}
+@media print{.topo,form,button,#toast{display:none}body{background:#fff}main{max-width:none}}

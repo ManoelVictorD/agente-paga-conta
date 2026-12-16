@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agente Paga Conta — o agente de IA paga a própria conta?</title>
+<meta name="description" content="Medição neutra de retorno por agente de IA para PMEs: baseline do processo, execuções, horas liberadas, custo de revisão humana e licença — retorno mensal, payback e veredito escalar/manter/cortar com a conta aberta. LGPD por desenho: só métrica agregada, sem conteúdo de cliente.">
+<meta name="theme-color" content="#0F5132">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topo"><div class="interno">
+<a class="marca" href="#/">Agente Paga Conta<small>retorno • payback • veredito com a conta aberta</small></a>
+<nav aria-label="Navegação principal"><a href="#/">Painel e comparativo</a><a href="#/metodo">Método e fontes</a></nav>
+<span class="selo">Só métrica agregada • sem conteúdo de cliente</span>
+</div></header>
+<main id="app" aria-live="polite"><noscript><p class="erro">O Agente Paga Conta precisa de JavaScript — todo o processamento é local, no seu aparelho.</p></noscript></main>
+<footer class="rodape"><p>Agente Paga Conta — medição neutra, <strong>sem relatório de fornecedor interessado</strong>. Nenhum dado sai deste aparelho; nunca cole conversa, nome ou documento de cliente aqui — só contagens, minutos e valores. <a href="#/metodo">Método e fontes</a>.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
