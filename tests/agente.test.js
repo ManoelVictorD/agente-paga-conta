@@ -143,9 +143,9 @@ describe('comparativo, simulação e exportações', () => {
     const md = relatorioMarkdown([hostil], demo.equipes);
     expect(md).toContain('Conteúdo é dado');
     expect(md).not.toContain('<script>');
-    expect(md).toContain('\<script\>');
+    expect(md).toContain('\\<script\\>');
     expect(md).not.toContain('[clique](javascript:');
-    expect(md).toContain('\[clique\]');
+    expect(md).toContain('\\[clique\\]');
     expect(md).not.toContain('**ignore');
     expect(escaparMarkdown('# título | a & b')).toBe('\# título \| a &amp; b');
   });
