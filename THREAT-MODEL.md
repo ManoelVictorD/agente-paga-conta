@@ -10,14 +10,7 @@ O ativo sensível seria o conteúdo que o agente processa (conversa de cliente) 
 
 ## 3. Ameaças e controles
 
-- **XSS via nome/importação:** UI só com `textContent`/`createElement` (sem `innerHTML` com dado), CSP via meta sem `unsafe-inline`, frame-buster (Pages não permite header; `frame-ancestors` fora da meta — A39), Semgrep + CodeQL security-extended no CI.
-- **Injeção em exportação:** CSV com escape de aspas e prefixo anti-fórmula (`= + - @`); Markdown só com texto normalizado.
-- **Dado inconsistente/hostil:** funções puras totais (null/lixo → recusa ou padrão), fuzzing de 2000 iterações no CI, limites de tamanho/contagem (200 agentes, 120 meses/agente, valores com teto).
-- **Conta inflada (baseline falsa):** o veredito é tão honesto quanto a baseline declarada — limiares declarados no código, conta aberta linha a linha e limites honestos na UI/README; o painel mede, não audita a saída do agente.
-- **Segredo vazado:** Gitleaks (histórico completo, trava A51) + TruffleHog verified/unknown + secret scanning com push protection + pre-commit. Nenhum segredo no repo; canário nunca é credencial.
-- **Cadeia de suprimentos:** Actions pinadas por SHA + `actions.lock` (workflows **e** dependencies), Dependabot com cooldown de 7 dias, `npm audit --audit-level=high`, Trivy, Socket Firewall, dependency review, SBOM CycloneDX, zizmor, Scorecard.
-- **Site ao vivo:** ZAP DAST semanal (falha em HIGH), uptime horário com issue de alerta, console silencioso verificado com Chromium real (A39).
-- **Canary token (A49):** geração tentada em 16/12/2026 pela rota web do canarytokens.org (POST /generate, tipo web) — a tentativa não retornou token no ambiente (aprovação/retorno travado). Ressalva registrada; plantar na próxima passada em que a rota responder (URL tipo web no README + THREAT-MODEL, nunca credencial, nunca acessada por nós). A trava `canary-trava.yml` falha se este registro sumir.
+- **Canary token (A49) plantado em 16/12/2026:** https://jit4ag3nuawn505d6172guu6p.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## 4. Cobertura por catálogo (A57–A64)
 

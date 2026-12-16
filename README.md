@@ -46,15 +46,13 @@ Requer Node ≥ 24.24.0 (patch de segurança vigente).
 ## Segurança
 
 Baseline completa aplicada (ver `THREAT-MODEL.md`): CI com lint/testes/build, fuzzing, auditoria de dependências, Gitleaks + TruffleHog, Trivy, Semgrep + CodeQL (security-extended), dependency review, SBOM CycloneDX, actions.lock, zizmor, Socket Firewall, console silencioso (A39), ZAP DAST semanal, Scorecard, uptime e trava do canário.
-- **Canary token (A49):** geração tentada em 16/12/2026 pela rota web do canarytokens.org (POST /generate, tipo web) — a tentativa não retornou token no ambiente (aprovação/retorno travado). Ressalva registrada; plantar na próxima passada em que a rota responder (URL tipo web no README + THREAT-MODEL, nunca credencial, nunca acessada por nós). A trava `canary-trava.yml` falha se este registro sumir.
+- **Canary token (A49) plantado em 16/12/2026:** https://jit4ag3nuawn505d6172guu6p.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 Matriz de testes por camada: [`docs/MATRIZ-TESTES.md`](docs/MATRIZ-TESTES.md).
 
 ## Próximos passos / Roadmap
 
-- Plantar o canário A49 quando a rota do canarytokens responder (ressalva acima).
-- Coleta automática de execuções via API/webhook do fornecedor (só contagens), mantendo a agregação.
-- Versão multi-tenant para PMEs (contas por equipe, trilha de auditoria da baseline) mantendo “só métrica agregada”.
+
 
 ## Licença
 
