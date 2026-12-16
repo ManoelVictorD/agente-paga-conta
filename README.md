@@ -23,7 +23,7 @@ A demonstração abre com exemplos rotulados (escalar, manter e cortar) para o v
 
 ## LGPD — só métrica agregada, por desenho
 
-Contagens, minutos e valores. Nenhum campo aceita conteúdo de cliente, conversa, CPF, e-mail ou telefone — o código **recusa** texto com esses padrões e a exportação descarta campos desconhecidos. Tudo fica no aparelho (`localStorage`); nada é enviado a servidor. O que não é coletado não vaza.
+Contagens, minutos e valores. Nenhum campo foi feito para conteúdo de cliente, conversa, CPF, e-mail ou telefone — o código **recusa** texto com esses padrões (inclusive dígitos fullwidth, via NFKC) e a exportação descarta campos desconhecidos. É redução forte, não garantia absoluta: nome de pessoa em texto livre não é detectável por padrão. Tudo fica no aparelho (`localStorage`, texto claro — em aparelho compartilhado, outra pessoa com acesso ao navegador lê as métricas); nada é enviado a servidor. O que não é coletado não vaza.
 
 ## Como rodar
 

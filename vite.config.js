@@ -4,6 +4,9 @@ import { defineConfig } from 'vite';
 // (/agente-paga-conta/) e no preview local (/). Nenhum asset absoluto.
 export default defineConfig({
   base: './',
+  // Host fixado em loopback (A52): dev/preview nunca expõem na rede local.
+  server: { host: '127.0.0.1' },
+  preview: { host: '127.0.0.1' },
   build: {
     outDir: 'dist',
     emptyOutDir: true,

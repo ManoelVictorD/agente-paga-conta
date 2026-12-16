@@ -1,6 +1,6 @@
 # Matriz de testes — Agente Paga Conta (A65)
 
-40 camadas: evidência, N/A por superfície inexistente ou GAP nomeado com dono/prazo. Nada de cobertura absoluta declarada.
+Camadas enumeradas linha a linha: evidência, N/A por superfície inexistente ou GAP nomeado com dono/prazo. Nada de cobertura absoluta declarada.
 
 | # | Camada | Evidência / N/A / GAP |
 |---|---|---|
@@ -25,22 +25,23 @@
 | 19 | Property-based | Fuzz com invariantes (minimização, sem crash) cobre o papel nesta passada |
 | 20 | Snapshot | GAP nomeado — saídas CSV/Markdown conferidas por asserção de conteúdo |
 | 21 | Compatibilidade/responsivo | CSS responsivo + viewport; matriz de navegadores = GAP nomeado |
-| 22 | Offline/PWA | Service worker só shell/assets; manifest instalável |
-| 23 | Migração/dados | JSON versionado (versao:1) com validação; sem banco |
-| 24 | Backup/restore | Exportar/importar estado JSON validado |
-| 25 | Caos | N/A — sem dependência externa em runtime |
-| 26 | Observabilidade | Uptime horário + issue de alerta; sem telemetria de usuário (minimização) |
-| 27 | Aceitação | Critérios da dor: conta aberta, payback, equilíbrio e os três vereditos em teste |
-| 28 | Regressão | Suíte Vitest + fuzz + console-check a cada push |
-| 29 | Smoke | Uptime confere 200 + bundle + CSP no site ao vivo |
-| 30 | Exploratório | Teste adversário manual registrado |
-| 31 | i18n | pt-BR único por desenho (PME brasileira); moeda/mês pt-BR testados |
-| 32 | Usabilidade | Linguagem simples, conta aberta linha a linha; teste com usuário real = GAP nomeado |
-| 33 | LGPD | Só métrica agregada imposta por código e testada (CPF/e-mail/documento recusados) |
-| 34 | Firmware/HIL | N/A — sem hardware/embarcado |
-| 35 | Console silencioso A39 | console-check falha com qualquer mensagem |
-| 36 | Cadeia de suprimentos | Actions por SHA + actions.lock verificado + zizmor + SBOM CycloneDX + Scorecard |
-| 37 | Canário A49 | Trava canary-trava.yml; geração tentada em 16/12 sem token retornado, ressalva registrada (README/THREAT-MODEL) |
-| 38 | Regras de negócio | Limiares do veredito declarados (ROI 150%, payback 6 meses) e testados nas bordas |
-| 39 | Datas/fuso | Mês AAAA-MM validado e formatado pt-BR em teste; sem fuso (mês fechado) |
-| 40 | Impressão | CSS @media print para painel/conta |
+| 22 | Dispositivo | GAP nomeado (dono: Pôti, prazo: 2026-12-21) — sem teste em aparelho/tamanho real; só CSS responsivo + viewport (enumeração completada na auditoria 16/12) |
+| 23 | Offline/PWA | Service worker só shell/assets; manifest instalável |
+| 24 | Migração/dados | JSON versionado (versao:1) com validação; sem banco |
+| 25 | Backup/restore | Exportar/importar estado JSON validado |
+| 26 | Caos | N/A — sem dependência externa em runtime |
+| 27 | Observabilidade | Uptime horário + issue de alerta; sem telemetria de usuário (minimização) |
+| 28 | Aceitação | Critérios da dor: conta aberta, payback, equilíbrio e os três vereditos em teste |
+| 29 | Regressão | Suíte Vitest + fuzz + console-check a cada push |
+| 30 | Smoke | Uptime confere 200 + bundle + CSP no site ao vivo |
+| 31 | Exploratório | Teste adversário manual registrado |
+| 32 | i18n | pt-BR único por desenho (PME brasileira); moeda/mês pt-BR testados |
+| 33 | Usabilidade | Linguagem simples, conta aberta linha a linha; teste com usuário real = GAP nomeado |
+| 34 | LGPD | Só métrica agregada imposta por código e testada (CPF/e-mail/documento recusados) |
+| 35 | Firmware/HIL | N/A — sem hardware/embarcado |
+| 36 | Console silencioso A39 | console-check falha com qualquer mensagem |
+| 37 | Cadeia de suprimentos | Actions por SHA + actions.lock verificado + zizmor + SBOM CycloneDX + Scorecard |
+| 38 | Canário A49 | Trava canary-trava.yml estrita (URL https nos dois arquivos, sem ramo de ressalva — corrigida na auditoria 16/12); geração tentada em 16/12 sem token retornado, plantio pendente |
+| 39 | Regras de negócio | Limiares do veredito declarados (ROI 150%, payback 6 meses) e testados nas bordas |
+| 40 | Datas/fuso | Mês AAAA-MM validado e formatado pt-BR em teste; sem fuso (mês fechado) |
+| 41 | Impressão | CSS @media print para painel/conta |
