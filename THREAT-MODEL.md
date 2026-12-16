@@ -26,7 +26,3 @@ O ativo sensível seria o conteúdo que o agente processa (conversa de cliente) 
 ## 5. Limites honestos
 
 Sem servidor não há como revogar acesso, sincronizar equipes entre aparelhos nem provar quem alterou a baseline — evolução multi-tenant documentada exige autenticação, autorização por equipe, trilha de auditoria e a mesma agregação (nunca conteúdo). Retorno calculado é decisão gerencial, não garantia financeira.
-
-## Canário A49
-
-Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/feedback/stuff/9u97o3nn2hh7sso5yg62wyfg0/index.html (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
