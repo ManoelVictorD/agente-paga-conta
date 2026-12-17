@@ -6,6 +6,7 @@
     "jsdom": "^27.4.0",
     "playwright-core": "^1.55.0",
     "pngjs": "7.0.0",
+    "typescript": "5.9.3",
     "vite": "^6.4.6",
     "vitest": "^5.1.2"
   },
@@ -27,7 +28,8 @@
     "mutation": "node scripts/mutation-check.mjs",
     "perf-budget": "node scripts/perf-budget.mjs",
     "check:frescor": "node scripts/check-frescor.mjs",
-    "qa-visual": "node scripts/qa-visual.mjs"
+    "qa-visual": "node scripts/qa-visual.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "type": "module",
   "version": "1.0.0"

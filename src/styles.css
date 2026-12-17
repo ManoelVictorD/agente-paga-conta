@@ -84,7 +84,7 @@ button.perigo{background:transparent;color:var(--carimbo-vermelho);border:2px so
 @media print{.topo,form,button,#toast{display:none}body{background:#fff}main{max-width:none}}
 
 /* Personalidade onda 3 (16/12/2026): boleto carimbado — direção própria, fora do esqueleto repetido. */
-body{background-image:repeating-linear-gradient(45deg,#7c2d1210 0 10px,transparent 10px 20px)}
+body{background-image:radial-gradient(rgba(124,45,18,.14) 1.2px,transparent 1.3px),linear-gradient(rgba(15,81,50,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,81,50,.04) 1px,transparent 1px);background-size:22px 22px,28px 28px,28px 28px}
 h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
 section,article,.card,.cartao{border-radius:6px}
 button,.botao{border-radius:6px}

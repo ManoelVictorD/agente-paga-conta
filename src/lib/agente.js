@@ -49,6 +49,7 @@ const PADRAO_CPF = /\d{3}[.\s]?\d{3}[.\s]?\d{3}[-.\s]?\d{2}/;
 const PADRAO_EMAIL = /[^\s@]+@[^\s@]+\.[^\s@]+/;
 const PADRAO_DOC_LONGO = /\d{11,}/;
 
+/** @param {unknown} valor @param {number} [max] @returns {string|null} */
 export function textoSeguro(valor, max = LIMITES.maxTexto) {
   if (typeof valor !== 'string') return null;
   const limpo = valor.normalize('NFKC').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
