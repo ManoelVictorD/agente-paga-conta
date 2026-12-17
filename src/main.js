@@ -201,7 +201,9 @@ function vistaPainel() {
 
   frag.appendChild(el('h2', null, 'Comparativo entre agentes'));
   if (!ranking.length) {
-    frag.appendChild(el('p', 'aviso', 'Nenhum agente cadastrado ainda. Cadastre o primeiro abaixo — com a baseline do processo antes dele.'));
+    const vazio = el('p', 'aviso', 'Nenhum agente cadastrado ainda. Cadastre o primeiro abaixo — com a baseline do processo antes dele.');
+    vazio.dataset.estado = 'vazio';
+    frag.appendChild(vazio);
   } else {
     const maior = Math.max(...ranking.map((r) => Math.abs(r.ultimo?.retorno ?? 0)), 0);
     const grade = el('div', 'grade');
@@ -211,6 +213,9 @@ function vistaPainel() {
 
   frag.appendChild(el('h2', null, 'Por equipe'));
   const tabela = el('table');
+  tabela.tabIndex = 0;
+  tabela.setAttribute('role', 'region');
+  tabela.setAttribute('aria-label', 'Tabela por equipe (rolável)');
   const cab = el('tr');
   for (const t of ['Equipe', 'Agentes', 'Retorno último mês', 'Acumulado', 'Horas liberadas', 'Licenças/mês']) cab.appendChild(el('th', null, t));
   tabela.appendChild(cab);
@@ -266,7 +271,9 @@ function vistaAgente(id) {
   const agente = estado.agentes.find((a) => a.id === id);
   const frag = document.createDocumentFragment();
   if (!agente) {
-    frag.append(el('h1', null, 'Agente não encontrado'), el('p', 'erro', 'Esse agente não existe neste aparelho.'));
+    const erro = el('p', 'erro', 'Esse agente não existe neste aparelho. Volte ao painel para continuar.');
+    erro.dataset.estado = 'erro';
+    frag.append(el('h1', null, 'Agente não encontrado'), erro);
     const voltar = el('a', 'botao', 'Voltar ao painel'); voltar.href = '#/';
     frag.appendChild(voltar);
     return frag;
@@ -289,6 +296,9 @@ function vistaAgente(id) {
     frag.appendChild(el('p', 'aviso', 'Nenhum mês registrado. Sem medição, o retorno é sensação — registre o primeiro mês abaixo.'));
   } else {
     const tabela = el('table');
+  tabela.tabIndex = 0;
+  tabela.setAttribute('role', 'region');
+  tabela.setAttribute('aria-label', 'Tabela por equipe (rolável)');
     const cab = el('tr');
     for (const t of ['Mês', 'Execuções', 'Horas liberadas', 'Valor bruto', 'Revisão', 'Licença', 'Retorno', 'ROI']) cab.appendChild(el('th', null, t));
     tabela.appendChild(cab);
@@ -417,6 +427,7 @@ function renderizar() {
   } else {
     app.appendChild(vistaPainel());
   }
+  app.removeAttribute('aria-busy');
   window.scrollTo(0, 0);
 }
 

@@ -1,0 +1,32 @@
+{
+  "dir": "dist",
+  "base": "/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "baselineDir": "tests/visual-baselines",
+  "maxDiffRatio": 0.045,
+  "settleMs": 900,
+  "esperarTexto": "Comparativo entre agentes",
+  "estados": {
+    "bloquear": [
+      "assets/[^/]+\\.js"
+    ],
+    "vazio": {
+      "acoes": [
+        {
+          "clicar": "text=Apagar tudo"
+        }
+      ],
+      "esperarTexto": "Nenhum agente cadastrado ainda"
+    },
+    "erro": {
+      "acoes": [
+        {
+          "hash": "#/agente/inexistente"
+        }
+      ],
+      "esperarTexto": "Esse agente não existe neste aparelho"
+    }
+  },
+  "nota": "fechamento 17/12/2026: baselines 1440/768/390 geradas localmente e conferidas visualmente; teto diff 4,5% cross-env (scrollbar/hinting do runner), registrado; axe critical/serious reprova; console-zero reprova"
+}
