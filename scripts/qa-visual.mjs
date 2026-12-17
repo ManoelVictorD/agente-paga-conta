@@ -191,6 +191,11 @@ try {
     if (graves.length > 0) falhar(`${vp.nome}: axe com ${graves.length} violação(ões) critical/serious`);
 
     const shot = await page.screenshot({ type: "png", animations: "disabled" });
+    // Screenshot real sempre salvo p/ revisão/artefato do CI (baseline
+    // cross-env: fontes de sistema diferem runner×local; o artefato é a
+    // prova do que o CI viu, nunca entra no repo).
+    mkdirSync(join(raiz, "qa-visual-actual"), { recursive: true });
+    writeFileSync(join(raiz, "qa-visual-actual", `${vp.nome}.png`), shot);
     const baselinePath = join(baselineDir, `${vp.nome}.png`);
     if (args.includes("--update-baseline")) {
       mkdirSync(baselineDir, { recursive: true });
