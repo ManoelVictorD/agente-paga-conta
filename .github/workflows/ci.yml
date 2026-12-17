@@ -376,6 +376,8 @@ jobs:
         run: |
           command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium não encontrado no runner"; exit 1; }
 
+      - name: Typecheck (tsc checkJs)
+        run: npm run typecheck
       - name: Build
         run: npm run build
       - name: QA visual (desktop 1440, tablet 768, mobile 390; axe critical/serious; console-zero; estados carregando/vazio/erro)
