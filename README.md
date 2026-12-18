@@ -57,3 +57,12 @@ Matriz de testes por camada: [`docs/MATRIZ-TESTES.md`](docs/MATRIZ-TESTES.md).
 ## Licença
 
 MIT — ver `LICENSE`.
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run dev
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.

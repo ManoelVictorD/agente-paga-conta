@@ -4,3 +4,12 @@ coverage/
 .DS_Store
 *.log
 qa-visual-actual/
+
+# higiene elevação ESP-17
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

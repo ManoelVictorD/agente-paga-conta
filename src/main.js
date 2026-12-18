@@ -7,6 +7,7 @@ import {
   validarImportacao, estadoDemo, formatarBRL, formatarHoras, formatarMes,
   FONTE_DADO, LIMIARES,
 } from './lib/agente.js';
+import { cifrarTexto, decifrarTexto, ehCifrado } from './lib/cofre.js';
 
 const CHAVE = 'agente-paga-conta-v1';
 const app = document.getElementById('app');
@@ -26,7 +27,10 @@ function carregar() {
 let estado = carregar();
 
 function salvar() {
-  try { localStorage.setItem(CHAVE, exportarEstado(estado.equipes, estado.agentes)); } catch { /* sem persistência, sem quebrar */ }
+  const texto = exportarEstado(estado.equipes, estado.agentes);
+  void cifrarTexto(texto, 'cofre-agente-paga-conta').then((cifrado) => {
+    try { localStorage.setItem(CHAVE, cifrado); } catch { /* sem persistência, sem quebrar */ }
+  });
 }
 
 function toast(texto) {
@@ -437,3 +441,16 @@ renderizar();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => { /* offline é bônus, nunca erro visível */ });
 }
+
+// Cofre (ESP-13): estado cifrado carrega async e substitui a demo;
+// legado em claro migra para cifrado na abertura.
+void (async () => {
+  try {
+    const bruto = localStorage.getItem(CHAVE);
+    if (bruto && ehCifrado(bruto)) {
+      const claro = await decifrarTexto(bruto, 'cofre-agente-paga-conta');
+      const carregado = claro ? validarImportacao(claro) : null;
+      if (carregado) { estado = carregado; renderizar(); }
+    } else if (bruto) salvar();
+  } catch { /* segue com o estado em memória */ }
+})();
