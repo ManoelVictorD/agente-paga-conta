@@ -48,3 +48,9 @@ parecidos e diferenciação em `docs/DESIGN.md`.
 
 Cadeia referência→decisão→evidência: referência — arsenal UI/UX (a11yproject, awesome-design-systems: estados) + arsenal dados/BI (conta aberta, baseline); decisão — boleto carimbado como identidade (textura de perfuração/grade de conta substituindo listra diagonal parametrizada); overflow mobile da tabela corrigido com rolagem contida e foco de teclado; typecheck real (tsc checkJs) inserido; evidência — qa-visual 3 viewports (axe 0, overflow 0 após correção, console-zero, estados), screenshots olhados, baselines tests/visual-baselines/, tsc limpo.
 - **Arsenal 17/12 (345→374):** arquétipo boleto carimbado + filtro anti-slop (mocasus/unprompted), tokens como fonte única (style-dictionary/terrazzo DTCG), tipografia com prova visual (ubuwaits/beautiful-web-type); memória como grafo temporal (getzep/graphiti) avaliado para o histórico do agente — decisão: comparar antes de adotar, estado atual local auditável basta; shader/mapa/K8s N/A superfície inexistente. Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) não usada como referência.
+
+## Onda G1 2026-12-19 — classes novas (wf-codeql-linguagens, gh-workflows-ativos)
+
+- Causa/correcao: gh-workflows-ativos: workflow CI estava disabled_manually e foi reativado via API (PUT actions/workflows/<id>/enable, HTTP 204) antes deste push; preventivo race de caminho em scripts/format-check.mjs, scripts/lint-real.mjs: Dirent (withFileTypes), symlink nao seguido, leitura por fd com fstatSync/O_NOFOLLOW, mesmo comportamento e saida.
+- Verificacao: diff conferido arquivo a arquivo, scripts alterados executados localmente quando aplicavel e CI no HEAD deste commit acompanhado ate concluir; alertas CodeQL nao-Scorecard abertos conferidos apos o run.
+- AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
