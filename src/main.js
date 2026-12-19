@@ -423,6 +423,7 @@ function vistaMetodo() {
 
 function renderizar() {
   const hash = location.hash || '#/';
+  if (hash === '#app') return; // skip link: so move o foco, nao e rota
   app.replaceChildren();
   if (hash.startsWith('#/agente/')) {
     app.appendChild(vistaAgente(decodeURIComponent(hash.slice('#/agente/'.length))));
