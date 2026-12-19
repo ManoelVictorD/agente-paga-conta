@@ -4,6 +4,10 @@
 
 **Demo:** https://manoelvictord.github.io/agente-paga-conta/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 Estudo **Horizonte em Foco 2026 (Google Cloud/IDC, 808 profissionais)**: PMEs com plano de IA saltaram de 34% para 77%, **48% já têm projeto com agentes**, mas **só 2% alcançaram retorno financeiro positivo comprovado** — e mais de 42% têm dificuldade de definir métricas de eficiência. A conta da licença chega todo mês; o retorno é sensação, medido (quando é) pelo relatório do fornecedor interessado.
