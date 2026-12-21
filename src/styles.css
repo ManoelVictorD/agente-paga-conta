@@ -34,13 +34,13 @@ main{max-width:1120px;margin:auto;padding:1.2rem 1rem 3rem}
   border-radius:14px;padding:1.4rem 1.6rem;box-shadow:var(--sombra)}
 .hero .dado{font-size:1.05rem}
 .hero .dado strong{color:var(--carimbo-vermelho)}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1.2rem 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1rem;margin:1.2rem 0}
 .kpi{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1rem;box-shadow:var(--sombra)}
 .kpi .rotulo{font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5B6650}
 .kpi .valor{font:700 1.7rem/1.2 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--verde)}
 .kpi .valor.negativo{color:var(--carimbo-vermelho)}
 .kpi .nota{font-size:.85rem;color:#5B6650}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:1rem}
 .cartao{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--sombra);position:relative}
 .cartao h3{padding-right:7.5rem}
 .carimbo{position:absolute;top:.9rem;right:.9rem;transform:rotate(6deg);
@@ -62,7 +62,7 @@ th,td{padding:.55rem .7rem;text-align:right;border-bottom:1px solid var(--linha)
 th:first-child,td:first-child{text-align:left}
 th{background:var(--verde);color:#F5F1DE;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase}
 form{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--sombra);margin:1rem 0}
-.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:.9rem}
 label{display:block;font-weight:700;font-size:.88rem}
 label small{display:block;font-weight:400;color:#5B6650}
 input,select,textarea{width:100%;margin-top:.3rem;padding:.55rem .65rem;border:1.5px solid var(--linha);
@@ -79,7 +79,7 @@ button.perigo{background:transparent;color:var(--carimbo-vermelho);border:2px so
 #toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,200%);background:var(--tinta);color:#F5F1DE;
   padding:.7rem 1.2rem;border-radius:999px;font-weight:700;transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
 #toast.mostrar{transform:translate(-50%,0)}
-.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;align-items:start}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1rem;align-items:start}
 @media (max-width:640px){.cartao h3{padding-right:0}.carimbo{position:static;display:inline-block;margin:.4rem 0}}
 @media print{.topo,form,button,#toast{display:none}body{background:#fff}main{max-width:none}}
 
@@ -102,3 +102,23 @@ header{border-bottom:4px solid #7c2d12}
 /* QA 3 viewports (17/12/2026): tabela "Por equipe" estourava 288px no
    mobile 390 — rolagem horizontal contida na própria tabela. */
 table{display:block;overflow-x:auto;max-width:100%}
+
+/* AUD-02 21/12/2026: em 320px a grade de cartões tinha mínimo fixo de
+   320px dentro de 288px úteis (cartões 16-336px, overflow 16px) e a
+   tabela larga vazava em 320/430px. Grade nunca passa do contêiner e
+   a tabela rola em região focável nomeada, sem empurrar a página. */
+.grade,.duas,.kpis,.campos{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
+.campos{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.duas{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.tabela-rolavel{overflow-x:auto;max-width:100%;border-radius:12px}
+.tabela-rolavel:focus-visible{outline:3px solid var(--verde2);outline-offset:2px}
+.tabela-rolavel table{display:table;width:100%;min-width:42rem;max-width:none;overflow:visible}
+.cartao{min-width:0;overflow-wrap:break-word}
+
+/* AUD-04 CLS 21/12/2026: o FOOTER.rodape deslocava (CLS 0,150 desktop,
+   0,154 tablet) quando o painel renderizava no lugar do skeleton
+   curto. O estado carregando reserva a altura da primeira tela, o
+   rodapé nasce fora da dobra e não desloca dentro da viewport. */
+main#app[aria-busy="true"]{min-height:calc(100svh - 8rem)}
+.estado-carregando{min-height:calc(100svh - 14rem)}

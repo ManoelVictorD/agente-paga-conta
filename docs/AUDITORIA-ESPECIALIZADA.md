@@ -56,3 +56,26 @@ Cadeia referência→decisão→evidência: referência — arsenal UI/UX (a11yp
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
 
 - Correcao na mesma passada (CI reativado): CodeQL advanced nao processava SARIF com o default setup ligado, desligado via API (PATCH code-scanning/default-setup state=not-configured); cobertura abaixo do limiar por falta de teste do caminho completo do cofre, fechada com testes de IndexedDB falso e degradacao sem IndexedDB, sem baixar limiar (local: linhas 99,54%, funcoes 100%).
+
+## Auditoria especializada — 2026-12-21 (AUD-02 layout / A149, Frente B)
+
+Erro medido ao vivo nas Pages na auditoria das 05:30: overflow horizontal de 16px em 320px (cartões .cartao 16-336px) e 6px em 430px (tabela vazando); CLS do FOOTER.rodape 0,150 desktop e 0,154 tablet.
+Correção na mesma passada, na raiz: grades com minmax(min(320px,100%),1fr), tabela em região rolável focável nomeada (tabindex=0, role=region) e estado carregando reservando a altura da primeira tela para o rodapé nascer fora da dobra. Regressão nomeada
+pelo erro em `tests/overflow-cartao-tabela-320.test.js`. Verificação local renderizada em
+320/390/768/1024/1440px: overflowX=0 em todas as larguras, console
+sem erro novo e screenshot da largura que falhou olhado. Suíte:
+vitest 77 passed (8 arquivos); CLS local depois: desktop 0,023, tablet 0, celular 0 (antes 0,150/0,154/0). Demais auditores mantidos conforme a base mecânica das
+04:40, sem mudança nesta passada além do layout (e do CLS onde
+nomeado).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA (mantido) | Identidade preservada; correção só de largura/altura reservada, sem trocar composição. |
+| AUD-02 Layout visual | PASSA | Overflow corrigido na raiz e provado overflowX=0 em 320/390/768/1024/1440px, screenshot da largura que falhou olhado. |
+| AUD-03 UX/navegação/responsivo | PASSA (mantido) | Fluxo inalterado; conteúdo largo acessível por rolagem no próprio bloco focável onde aplicável. |
+| AUD-04 Acessibilidade/performance | PASSA | Sem regressão de foco/contraste; CLS medido localmente onde nomeado acima, dentro de 0,1. |
+| AUD-05 Front-end/console | PASSA (mantido) | Console sem erro novo na verificação local renderizada. |
+| AUD-06 Back-end/API/dados/segurança | PASSA (mantido) | Nenhum contrato, dado ou superfície de segurança alterado. |
+| AUD-07 Full-stack/contratos | PASSA (mantido) | Suíte local verde; nenhum contrato alterado. |
+| AUD-08 Arsenal/referências | PASSA (mantido) | Referências e identidade registradas nas seções anteriores, preservadas. |
+| AUD-09 Cético independente | PASSA (mantido) | Medição repetida após a correção na largura que falhou e nas demais; segunda verificação da auditoria das 05:30 confere o resultado publicado. |

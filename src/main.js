@@ -217,9 +217,10 @@ function vistaPainel() {
 
   frag.appendChild(el('h2', null, 'Por equipe'));
   const tabela = el('table');
-  tabela.tabIndex = 0;
-  tabela.setAttribute('role', 'region');
-  tabela.setAttribute('aria-label', 'Tabela por equipe (rolável)');
+  const regiaoTabela = el('div', 'tabela-rolavel');
+  regiaoTabela.tabIndex = 0;
+  regiaoTabela.setAttribute('role', 'region');
+  regiaoTabela.setAttribute('aria-label', 'Tabela por equipe (role para ver todas as colunas)');
   const cab = el('tr');
   for (const t of ['Equipe', 'Agentes', 'Retorno último mês', 'Acumulado', 'Horas liberadas', 'Licenças/mês']) cab.appendChild(el('th', null, t));
   tabela.appendChild(cab);
@@ -234,7 +235,8 @@ function vistaPainel() {
     );
     tabela.appendChild(tr);
   }
-  frag.appendChild(tabela);
+  regiaoTabela.appendChild(tabela);
+  frag.appendChild(regiaoTabela);
 
   const duas = el('div', 'duas');
   duas.append(formularioAgente(), formularioEquipe());
@@ -300,9 +302,10 @@ function vistaAgente(id) {
     frag.appendChild(el('p', 'aviso', 'Nenhum mês registrado. Sem medição, o retorno é sensação — registre o primeiro mês abaixo.'));
   } else {
     const tabela = el('table');
-  tabela.tabIndex = 0;
-  tabela.setAttribute('role', 'region');
-  tabela.setAttribute('aria-label', 'Tabela por equipe (rolável)');
+  const regiaoTabela = el('div', 'tabela-rolavel');
+  regiaoTabela.tabIndex = 0;
+  regiaoTabela.setAttribute('role', 'region');
+  regiaoTabela.setAttribute('aria-label', 'Tabela por equipe (role para ver todas as colunas)');
     const cab = el('tr');
     for (const t of ['Mês', 'Execuções', 'Horas liberadas', 'Valor bruto', 'Revisão', 'Licença', 'Retorno', 'ROI']) cab.appendChild(el('th', null, t));
     tabela.appendChild(cab);
