@@ -1,7 +1,4 @@
-/* Agente Paga Conta — identidade própria: livro-caixa de PME.
-   Papel quadriculado quente, tinta verde-garrafa, carimbo de veredito
-   (verde escalar / âmbar-terra manter / vermelho cortar), números em
-   mono tabular. Nada de navy/teal/âmbar de marca alheia, nada genérico. */
+/* Agente Paga Conta: livro-caixa de PME, tinta verde-garrafa, carimbo de veredito. */
 :root{
   --papel:#FAF6EA; --papel2:#F3EDD8; --tinta:#1C2419; --verde:#0F5132;
   --verde2:#177245; --lima:#7FB069; --carimbo-vermelho:#B3261E;
@@ -83,42 +80,32 @@ button.perigo{background:transparent;color:var(--carimbo-vermelho);border:2px so
 @media (max-width:640px){.cartao h3{padding-right:0}.carimbo{position:static;display:inline-block;margin:.4rem 0}}
 @media print{.topo,form,button,#toast{display:none}body{background:#fff}main{max-width:none}}
 
-/* Personalidade onda 3 (16/12/2026): boleto carimbado — direção própria, fora do esqueleto repetido. */
+/* Personalidade onda 3: boleto carimbado. */
 body{background-image:radial-gradient(rgba(124,45,18,.14) 1.2px,transparent 1.3px),linear-gradient(rgba(15,81,50,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,81,50,.04) 1px,transparent 1px);background-size:22px 22px,28px 28px,28px 28px}
 h1,h2{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:-.02em}
 section,article,.card,.cartao{border-radius:6px}
 button,.botao{border-radius:6px}
 header{border-bottom:4px solid #7c2d12}
 
-/* Estado carregando (fechamento 17/12/2026, A95): skeleton de boot
-   visível até o script principal renderizar; removido na renderização.
-   Sem layout shift: altura mínima reservada, spinner com reduced-motion. */
+/* Estado carregando (A95): skeleton até renderizar, sem layout shift. */
 .estado-carregando{display:flex;flex-direction:column;gap:.8rem;align-items:flex-start;max-width:1120px;margin:2rem auto;padding:1.2rem;min-height:180px;font-weight:600}
 .estado-carregando-spinner{width:28px;height:28px;border-radius:50%;border:4px solid currentColor;border-top-color:transparent;opacity:.75;animation:estado-girar .9s linear infinite}
 .estado-carregando-barra{display:block;width:min(420px,80%);height:14px;border-radius:7px;background:currentColor;opacity:.18}
 @keyframes estado-girar{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.estado-carregando-spinner{animation:none}}
 
-/* QA 3 viewports (17/12/2026): tabela "Por equipe" estourava 288px no
-   mobile 390 — rolagem horizontal contida na própria tabela. */
+/* Tabela: rolagem contida. */
 table{display:block;overflow-x:auto;max-width:100%}
 
-/* AUD-02 21/12/2026: em 320px a grade de cartões tinha mínimo fixo de
-   320px dentro de 288px úteis (cartões 16-336px, overflow 16px) e a
-   tabela larga vazava em 320/430px. Grade nunca passa do contêiner e
-   a tabela rola em região focável nomeada, sem empurrar a página. */
-.grade,.duas,.kpis,.campos{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
-.campos{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
-.duas{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+/* AUD-02 21/12/2026: grade com mínimo fixo de 320px estourava 320px
+   (cartões 16-336px) e a tabela vazava em 320/430px. Grade nunca
+   passa do contêiner; tabela rola em região focável nomeada. */
 .tabela-rolavel{overflow-x:auto;max-width:100%;border-radius:12px}
 .tabela-rolavel:focus-visible{outline:3px solid var(--verde2);outline-offset:2px}
 .tabela-rolavel table{display:table;width:100%;min-width:42rem;max-width:none;overflow:visible}
 .cartao{min-width:0;overflow-wrap:break-word}
 
-/* AUD-04 CLS 21/12/2026: o FOOTER.rodape deslocava (CLS 0,150 desktop,
-   0,154 tablet) quando o painel renderizava no lugar do skeleton
-   curto. O estado carregando reserva a altura da primeira tela, o
-   rodapé nasce fora da dobra e não desloca dentro da viewport. */
+/* AUD-04 CLS 21/12/2026: rodapé deslocava (0,150/0,154); o estado
+   carregando reserva a primeira tela e o rodapé nasce fora da dobra. */
 main#app[aria-busy="true"]{min-height:calc(100svh - 8rem)}
 .estado-carregando{min-height:calc(100svh - 14rem)}
