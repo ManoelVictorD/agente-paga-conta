@@ -32,9 +32,9 @@ main{max-width:1120px;margin:auto;padding:1.2rem 1rem 3rem}
 .hero .dado{font-size:1.05rem}
 .hero .dado strong{color:var(--carimbo-vermelho)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:1rem;margin:1.2rem 0}
-.kpi{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1rem;box-shadow:var(--sombra)}
+.kpi{background:var(--cartao);border:1.5px solid var(--linha);border-radius:14px;padding:1rem;box-shadow:var(--sombra);min-width:0;container-type:inline-size}
 .kpi .rotulo{font-size:.75rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#5B6650}
-.kpi .valor{font:700 1.7rem/1.2 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--verde)}
+.kpi .valor{font:700 clamp(1.05rem,10.5cqi,1.7rem)/1.2 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--verde);overflow-wrap:anywhere}
 .kpi .valor.negativo{color:var(--carimbo-vermelho)}
 .kpi .nota{font-size:.85rem;color:#5B6650}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:1rem}

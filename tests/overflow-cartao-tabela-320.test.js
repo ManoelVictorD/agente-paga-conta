@@ -23,3 +23,16 @@ describe('AUD-04 regressao: CLS do rodape no carregamento', () => {
     expect(css).toContain('main#app[aria-busy="true"]{min-height:calc(100svh - 8rem)}');
   });
 });
+
+// Regressao AUD-02 22/12/2026: em 430px a grade de KPIs vira 2 colunas e o
+// valor monetario mono de 1,7rem ("R$ 29.939,33", 196px) vazava do card de
+// 191px, gerando rolagem horizontal da pagina de 6px (scrollX=6 medido).
+// A tabela larga nao era a causa: ela rola contida em .tabela-rolavel.
+describe('AUD-02 regressao 22/12: valor do KPI nao vaza do card em 430px', () => {
+  it('card KPI e contêiner e o valor escala com a largura do card', () => {
+    expect(css).toContain('container-type:inline-size');
+    expect(css).toContain('clamp(1.05rem,10.5cqi,1.7rem)');
+    expect(css).toContain('overflow-wrap:anywhere');
+    expect(css).not.toContain('font:700 1.7rem/1.2');
+  });
+});

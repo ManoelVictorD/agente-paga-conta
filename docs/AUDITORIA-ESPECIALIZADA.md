@@ -79,3 +79,30 @@ nomeado).
 | AUD-07 Full-stack/contratos | PASSA (mantido) | Suíte local verde; nenhum contrato alterado. |
 | AUD-08 Arsenal/referências | PASSA (mantido) | Referências e identidade registradas nas seções anteriores, preservadas. |
 | AUD-09 Cético independente | PASSA (mantido) | Medição repetida após a correção na largura que falhou e nas demais; segunda verificação da auditoria das 05:30 confere o resultado publicado. |
+
+## Auditoria especializada — 2026-12-22 05:30 (AUD-02 layout, Frente D)
+
+Achado confirmado na fonte viva/local (HEAD 5083ef88): overflowX=6 em 430px,
+com rolagem horizontal real da pagina (scrollX chegou a 6). A tabela larga
+(672px) nao era a causa: ela rola contida em .tabela-rolavel (overflow-x:auto,
+pai scrollW 672 / clientW 398) e todos os elementos fora da viewport estavam
+contidos por ancestral rolavel. A causa medida foi a grade de KPIs em 2
+colunas em 430px: o valor monetario mono de 1,7rem ("R$ 29.939,33", 196px)
+vazava do card .kpi de 191px (scrollW 212 / clientW 189), estourando a
+pagina em 6px. Correcao na raiz: .kpi vira contêiner (container-type:
+inline-size, min-width:0) e .kpi .valor escala com o card
+(clamp(1.05rem,10.5cqi,1.7rem), overflow-wrap:anywhere), sem esconder
+sintoma. Regressao nomeada em tests/overflow-cartao-tabela-320.test.js
+("valor do KPI nao vaza do card em 430px"). Re-medicao Chromium local
+(estado inicial e rolando ate o fim) em 320/390/430/768/1024/1280/1440px:
+overflowX=0 em todas, nenhum scroll interno vazando em 430px, captura de
+430px olhada como espectador (valores inteiros numa linha dentro do card).
+Suite local: vitest 79 passed (8 arquivos). As sobreposicoes A x MAIN da
+captura sao o cabecalho sticky sobre conteudo ja rolado (scrollY>0 na volta
+suave da captura), sem colisao no estado inicial (0 sobreposicoes reais em
+scrollY=0 em todas as larguras).
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-02 Layout visual | PASSA | Overflow de 6px em 430px corrigido na raiz (KPI), re-medido overflowX=0 em 320/390/430/768/1024/1280/1440px, captura olhada. |
+| AUD-09 Cético independente | PASSA | Causa isolada por bissecao (sem MAIN, scrollW=430; tabela contida provada) e re-medicao pos-correcao nas 7 larguras. |
