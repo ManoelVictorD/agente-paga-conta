@@ -55,3 +55,24 @@ N/A só por superfície inexistente, registrado no relatório do grupo 3.
 - AUD-01..09: PASSA na ultima ocorrencia registrada (auditoria de 2026-12-19), sem regressao introduzida por esta correcao.
 
 - Correcao na mesma passada (CI reativado): CodeQL advanced nao processava SARIF com o default setup ligado, desligado via API (PATCH code-scanning/default-setup state=not-configured); cobertura abaixo do limiar por falta de teste do caminho completo do cofre, fechada com testes de IndexedDB falso e degradacao sem IndexedDB, sem baixar limiar (local: linhas 99,54%, funcoes 100%).
+
+## ESP-16 Acessibilidade: cores forçadas (2026-12-22)
+
+- Veredito: PASSA. Suporte real a `@media (forced-colors: active)` em
+  `elevacao-a11y.css`, folha que a interface já carrega, sem redesenho e sem tocar
+  na identidade fora desse modo.
+- Critério: borda em `CanvasText`, fundo `Canvas`, link `LinkText`,
+  botão `ButtonFace`/`ButtonText`, campo `Field`/`FieldText`, foco
+  `:focus-visible` com contorno de 3px em `Highlight`, estado atual e
+  selecionado com contorno `Highlight`, desabilitado em `GrayText`,
+  selo/status/alerta com borda própria para nenhuma informação depender
+  só de cor de fundo, e `canvas`/`svg`/`img` com
+  `forced-color-adjust: auto`. Nenhum `forced-color-adjust: none`: a
+  paleta escolhida pela pessoa nunca é anulada.
+- Gate executável: `tests/forced-colors-esp16.test.js` cobra a media query, o foco visível em
+  `Highlight`, as cores do sistema e a ligação da folha na página, na
+  suíte de testes que o CI já executa. Remover o bloco reprova o CI.
+- Prova de render: Chromium headless local com emulação
+  `forced-colors: active` via CDP sobre a página real do repositório,
+  com `matchMedia` ativo e estilos computados conferidos; números e
+  HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
