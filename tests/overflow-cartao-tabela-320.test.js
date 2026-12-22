@@ -31,7 +31,7 @@ describe('AUD-04 regressao: CLS do rodape no carregamento', () => {
 describe('AUD-02 regressao 22/12: valor do KPI nao vaza do card em 430px', () => {
   it('card KPI e contêiner e o valor escala com a largura do card', () => {
     expect(css).toContain('container-type:inline-size');
-    expect(css).toContain('clamp(1.05rem,10.5cqi,1.7rem)');
+    expect(css).toContain('clamp(1.05rem,13.5cqi,1.7rem)');
     expect(css).toContain('overflow-wrap:anywhere');
     expect(css).not.toContain('font:700 1.7rem/1.2');
   });

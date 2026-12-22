@@ -106,3 +106,22 @@ scrollY=0 em todas as larguras).
 |---|---|---|
 | AUD-02 Layout visual | PASSA | Overflow de 6px em 430px corrigido na raiz (KPI), re-medido overflowX=0 em 320/390/430/768/1024/1280/1440px, captura olhada. |
 | AUD-09 Cético independente | PASSA | Causa isolada por bissecao (sem MAIN, scrollW=430; tabela contida provada) e re-medicao pos-correcao nas 7 larguras. |
+
+## Correcao CI 2026-12-22 (Frente F, quintupla passada 5)
+
+Run 51018584278 no HEAD 4e98f08 reprovou em dois jobs. Causa 1, performance
+budget: total 58226 bytes contra budget de 58170 (estouro de 56 bytes vindo
+do clamp do KPI). Correcao sem rebaixar o budget: removido CSS morto
+sobrescrito depois na mesma folha (gradientes e background-size do body,
+border-radius do botao, min-height do skeleton e fonte Georgia de h1/h2),
+visual identico. Total novo: 57977 bytes, folga de 193 bytes. Baseline do
+design-lint baixada pelo ratchet de 162 para 157 valores crus.
+Causa 2, QA visual: diff de 6,566% no desktop e 10,453% no tablet contra
+teto de 4,5%, com mobile identico (0,000%), medido no artefato
+qa-visual-actual do run. O fator 10,5cqi encolhia o valor do KPI tambem
+onde ele cabia em 1,7rem, deslocando o conteudo abaixo. Correcao na raiz:
+clamp(1.05rem,13.5cqi,1.7rem). Com 12 caracteres mono de avanco 0,602em o
+texto ocupa 97,5% da largura util do card no pior caso, sem vazar, e o
+teto de 1,7rem volta a valer no desktop. Regressao nomeada atualizada em
+tests/overflow-cartao-tabela-320.test.js. Verificacao local: perf-budget,
+check-frescor, design-lint, lint, typecheck, build e vitest 79 passed.
