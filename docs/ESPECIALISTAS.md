@@ -78,3 +78,17 @@ N/A só por superfície inexistente, registrado no relatório do grupo 3.
   HEAD final no relatório da passada de 2026-12-22 16:30, frente B.
 
 Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
+
+## ESP-17 Código limpo: knip como gate (2026-12-23)
+
+- Veredito: PASSA. Código morto e dependência sem uso viraram gate
+  executável: knip 6.57.0 fixado em devDependencies, configuração em
+  `knip.json` com as entradas reais do projeto, script `npm run knip` e
+  passo próprio no CI (`.github/workflows/ci.yml`) que reprova em
+  qualquer achado. Gate rodado localmente com dependências instaladas
+  antes do commit.
+- Achados da primeira rodada e destino de cada um: 2 dependências apontadas, axe-core e pngjs, carregadas fora de import em scripts/qa-visual.mjs, exceções nomeadas em ignoreDependencies ao lado de k6 (binário externo do teste de carga). 1 export morto, LIMITES em src/lib/agente.js, com uso interno mantido e export removido.
+- Exceção nomeada na configuração, quando existe, é só para dependência
+  carregada fora de import (leitura do arquivo em `node_modules` ou
+  `requireTools`), uso real que o knip não enxerga. Nenhum achado foi
+  silenciado sem justificativa e o gate não foi enfraquecido.

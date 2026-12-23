@@ -16,7 +16,7 @@
 // exportação descarta qualquer campo desconhecido. Funções totais:
 // entrada hostil/lixo vira recusa ou padrão seguro, nunca exceção.
 
-export const LIMITES = Object.freeze({
+const LIMITES = Object.freeze({
   maxEquipes: 50,
   maxAgentes: 200,
   maxMesesPorAgente: 120,
