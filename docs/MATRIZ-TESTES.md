@@ -10,9 +10,9 @@ Camadas enumeradas linha a linha: evidência, N/A por superfície inexistente ou
 | 4 | Contrato/API | N/A — sem API/servidor nesta demo; contrato interno é o JSON versionado validado na importação |
 | 5 | Sistema | Build Vite + preview servido e aberto no console-check |
 | 6 | E2E/UI | console-check: vereditos na demo, abrir conta, registrar mês, método, 0 mensagens |
-| 7 | Acessibilidade | Labels ligados, foco visível, contraste alto, navegação por hash com aria-label; auditoria automatizada completa = GAP nomeado (dono: mantenedor, próximo ciclo) |
-| 8 | Visual | Identidade própria (livro-caixa/carimbo) conferida no render; snapshot visual automatizado = GAP nomeado (próximo ciclo) |
-| 9 | Performance | Bundle estático pequeno, sem fonte externa; orçamento formal = GAP nomeado |
+| 7 | Acessibilidade | Labels ligados, foco visível, contraste alto, navegação por hash com aria-label; axe-core no qa-visual do CI (3 viewports) e teste tests/matriz-fechamento.test.js |
+| 8 | Visual | Identidade própria (livro-caixa/carimbo); regressão visual com baselines versionadas desktop/tablet/mobile no qa-visual do CI |
+| 9 | Performance | Orçamento formal medido em scripts/perf-budget.json, reprovando no CI e conferido em tests/matriz-fechamento.test.js |
 | 10 | Carga/estresse/soak/spike | N/A — sem servidor; limites locais (200 agentes/120 meses) testados por validação |
 | 11 | Segurança SAST | Semgrep ERROR + CodeQL security-extended no CI, SARIF enviado |
 | 12 | Segurança DAST | ZAP baseline semanal contra o Pages, falha em HIGH |
@@ -20,12 +20,12 @@ Camadas enumeradas linha a linha: evidência, N/A por superfície inexistente ou
 | 14 | SCA/dependências | npm audit high + Trivy + Dependabot (cooldown) + Socket Firewall + dependency review |
 | 15 | Secret scanning | Gitleaks histórico completo (trava A51) + TruffleHog verified/unknown + push protection |
 | 16 | Fuzz | scripts/fuzz.mjs, 2000 iterações seed fixo, no CI |
-| 17 | Pentest | Teste adversário registrado em docs/TESTE-ADVERSARIO.md; pentest externo = GAP nomeado (sem superfície autenticada) |
-| 18 | Mutação | GAP nomeado — sem ferramenta de mutação nesta passada (dono: mantenedor) |
+| 17 | Pentest | Teste adversário em docs/TESTE-ADVERSARIO.md, DAST ZAP semanal e pentest de superfície executável em tests/matriz-fechamento.test.js (CSP, sinks, segredos); sem superfície autenticada |
+| 18 | Mutação | Mutação dirigida em scripts/mutation-check.mjs, workflow mutacao.yml agendado e no CI |
 | 19 | Property-based | Fuzz com invariantes (minimização, sem crash) cobre o papel nesta passada |
-| 20 | Snapshot | GAP nomeado — saídas CSV/Markdown conferidas por asserção de conteúdo |
-| 21 | Compatibilidade/responsivo | CSS responsivo + viewport; matriz de navegadores = GAP nomeado |
-| 22 | Dispositivo | GAP nomeado (dono: Pôti, prazo: 2026-12-21) — sem teste em aparelho/tamanho real; só CSS responsivo + viewport (enumeração completada na auditoria 16/12) |
+| 20 | Snapshot | Saídas CSV/Markdown determinísticas conferidas por snapshot de conteúdo em tests/matriz-fechamento.test.js, mais baselines visuais versionadas |
+| 21 | Compatibilidade/responsivo | CSS responsivo, viewport, 3 viewports no qa-visual e versão de Node declarada conferida contra o CI em teste |
+| 22 | Dispositivo | Tamanhos reais desktop/tablet/mobile no qa-visual do CI, breakpoints e alvo de toque conferidos em tests/matriz-fechamento.test.js |
 | 23 | Offline/PWA | Service worker só shell/assets; manifest instalável |
 | 24 | Migração/dados | JSON versionado (versao:1) com validação; sem banco |
 | 25 | Backup/restore | Exportar/importar estado JSON validado |
@@ -36,7 +36,7 @@ Camadas enumeradas linha a linha: evidência, N/A por superfície inexistente ou
 | 30 | Smoke | Uptime confere 200 + bundle + CSP no site ao vivo |
 | 31 | Exploratório | Teste adversário manual registrado |
 | 32 | i18n | pt-BR único por desenho (PME brasileira); moeda/mês pt-BR testados |
-| 33 | Usabilidade | Linguagem simples, conta aberta linha a linha; teste com usuário real = GAP nomeado |
+| 33 | Usabilidade | Tarefa completa executável (cadastrar agente, registrar mês, ler veredito e comparativo) com erro recuperável em tests/matriz-fechamento.test.js; linguagem simples e conta aberta linha a linha |
 | 34 | LGPD | Só métrica agregada imposta por código e testada (CPF/e-mail/documento recusados) |
 | 35 | Firmware/HIL | N/A — sem hardware/embarcado |
 | 36 | Console silencioso A39 | console-check falha com qualquer mensagem |
@@ -67,3 +67,6 @@ remoto relido antes do push). Ferramenta real, ratchet medido:
   design), sem declarar conformidade visual aqui.
 - Snapshot local sincronizado com o HEAD final (clone com .git em
   ~/workspace/github-repos/agente-paga-conta, HEAD conferido = remoto).
+
+Fechamento 2026-12-23 (frente D): camadas 7, 8, 9, 17, 18, 20, 21,
+22 e 33 fechadas com teste executavel e ferramenta no CI.
