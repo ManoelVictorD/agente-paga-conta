@@ -28,6 +28,8 @@ workflows:
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
         - 'zizmorcore/zizmor-action@bd12b495c90993a4301c73398142281a61499af3'
         - 'SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f'
+    '.github/workflows/links-integros.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
     '.github/workflows/secret-scan.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
         - 'trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71'
