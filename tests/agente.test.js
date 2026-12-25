@@ -170,5 +170,5 @@ describe('formatação pt-BR', () => {
   it('BRL', () => expect(formatarBRL(12610)).toContain('12.610'));
   it('horas', () => expect(formatarHoras(300)).toBe('300 h'));
   it('mês', () => expect(formatarMes('2026-11')).toBe('nov/2026'));
-  it('inválido vira travessão', () => { expect(formatarBRL(NaN)).toBe('—'); expect(formatarMes('x')).toBe('—'); });
+  it('inválido vira travessão', () => { expect(formatarBRL(NaN)).toBe('-'); expect(formatarMes('x')).toBe('-'); });
 });

@@ -101,7 +101,7 @@ function cartaoAgente(r, maiorRetorno) {
     barra.appendChild(preenchimento);
     cartao.appendChild(barra);
     cartao.appendChild(el('p', 'meta',
-      `${r.ultimo.execucoes} execuções · ${formatarHoras(r.ultimo.horasLiberadas)} liberadas · ROI ${r.ultimo.roiPct ?? '—'}% · acumulado ${formatarBRL(r.retornoAcumulado)}`
+      `${r.ultimo.execucoes} execuções · ${formatarHoras(r.ultimo.horasLiberadas)} liberadas · ROI ${r.ultimo.roiPct ?? '-'}% · acumulado ${formatarBRL(r.retornoAcumulado)}`
       + (r.paybackMeses !== null ? ` · payback ${r.paybackMeses} mês(es)` : '')
       + (r.equilibrio !== null ? ` · equilíbrio ${r.equilibrio} exec./mês` : '')));
   } else {
@@ -118,7 +118,7 @@ function formularioEquipe() {
   form.appendChild(el('h3', null, 'Nova equipe'));
   const campos = el('div', 'campos');
   const nome = entrada('eq-nome', 'text', '', { maxlength: '60', required: '', placeholder: 'Ex.: Suporte' });
-  campos.appendChild(campo('Nome da equipe', 'Só o nome da área — nenhum dado de cliente.', nome));
+  campos.appendChild(campo('Nome da equipe', 'Só o nome da área, nenhum dado de cliente.', nome));
   form.append(campos, el('button', null, 'Adicionar equipe'));
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
@@ -134,7 +134,7 @@ function formularioEquipe() {
 function formularioAgente() {
   const form = el('form');
   form.appendChild(el('h3', null, 'Cadastrar agente + baseline'));
-  form.appendChild(el('p', 'meta', 'Baseline é o processo ANTES do agente: quantos minutos uma execução levava na mão e quanto custa a hora de quem fazia. Sem baseline, não há retorno — há sensação.'));
+  form.appendChild(el('p', 'meta', 'Baseline é o processo ANTES do agente: quantos minutos uma execução levava na mão e quanto custa a hora de quem fazia. Sem baseline, não há retorno, há sensação.'));
   const campos = el('div', 'campos');
   const nome = entrada('ag-nome', 'text', '', { maxlength: '80', required: '', placeholder: 'Ex.: Triagem de chamados' });
   const processo = entrada('ag-processo', 'text', '', { maxlength: '120', required: '', placeholder: 'Ex.: Classificar chamados repetidos' });
@@ -184,7 +184,7 @@ function vistaPainel() {
   dado.append(
     document.createTextNode(`${FONTE_DADO.comProjetoAgentesPct}% das PMEs já têm projeto com agentes de IA, mas só `),
     el('strong', null, `${FONTE_DADO.retornoProvadoPct}% provaram retorno financeiro positivo`),
-    document.createTextNode(` — e mais de ${FONTE_DADO.dificuldadeMetricaPct}% têm dificuldade de definir métricas de eficiência (${FONTE_DADO.estudo}, ${FONTE_DADO.amostra}). Aqui a conta é aberta: baseline, execuções, horas liberadas, revisão humana e licença, mês a mês, com veredito.`),
+    document.createTextNode(`, e mais de ${FONTE_DADO.dificuldadeMetricaPct}% têm dificuldade de definir métricas de eficiência (${FONTE_DADO.estudo}, ${FONTE_DADO.amostra}). Aqui a conta é aberta: baseline, execuções, horas liberadas, revisão humana e licença, mês a mês, com veredito.`),
   );
   hero.appendChild(dado);
   frag.appendChild(hero);
@@ -205,7 +205,7 @@ function vistaPainel() {
 
   frag.appendChild(el('h2', null, 'Comparativo entre agentes'));
   if (!ranking.length) {
-    const vazio = el('p', 'aviso', 'Nenhum agente cadastrado ainda. Cadastre o primeiro abaixo — com a baseline do processo antes dele.');
+    const vazio = el('p', 'aviso', 'Nenhum agente cadastrado ainda. Cadastre o primeiro abaixo, com a baseline do processo antes dele.');
     vazio.dataset.estado = 'vazio';
     frag.appendChild(vazio);
   } else {
@@ -299,7 +299,7 @@ function vistaAgente(id) {
 
   frag.appendChild(el('h2', null, 'Conta aberta, mês a mês'));
   if (!r.contas.length) {
-    frag.appendChild(el('p', 'aviso', 'Nenhum mês registrado. Sem medição, o retorno é sensação — registre o primeiro mês abaixo.'));
+    frag.appendChild(el('p', 'aviso', 'Nenhum mês registrado. Sem medição, o retorno é sensação, registre o primeiro mês abaixo.'));
   } else {
     const tabela = el('table');
   const regiaoTabela = el('div', 'tabela-rolavel');
@@ -316,7 +316,7 @@ function vistaAgente(id) {
         el('td', null, formatarHoras(c.horasLiberadas)), el('td', null, formatarBRL(c.valorBruto)),
         el('td', null, formatarBRL(c.custoRevisao)), el('td', null, formatarBRL(c.licenca)),
         el('td', c.retorno < 0 ? 'negativo' : 'positivo', formatarBRL(c.retorno)),
-        el('td', null, c.roiPct === null ? '—' : `${c.roiPct}%`),
+        el('td', null, c.roiPct === null ? '-' : `${c.roiPct}%`),
       );
       tabela.appendChild(tr);
     }
@@ -411,15 +411,15 @@ function vistaMetodo() {
   frag.appendChild(el('p', null,
     `${FONTE_DADO.estudo} (${FONTE_DADO.amostra}): PMEs com plano de IA saltaram de 34% para 77%; ${FONTE_DADO.comProjetoAgentesPct}% já têm projeto com agentes; `
     + `só ${FONTE_DADO.retornoProvadoPct}% alcançaram retorno financeiro positivo comprovado; mais de ${FONTE_DADO.dificuldadeMetricaPct}% têm dificuldade de definir métricas de eficiência. `
-    + `Análise de mercado de ${FONTE_DADO.fonteData}. O dado é contexto — o retorno do seu agente sai da sua baseline, não do estudo.`));
+    + `Análise de mercado de ${FONTE_DADO.fonteData}. O dado é contexto, o retorno do seu agente sai da sua baseline, não do estudo.`));
   frag.appendChild(el('h2', null, 'LGPD por desenho'));
   frag.appendChild(el('p', null,
-    'Só métrica agregada: nome do agente/processo/equipe, contagens, minutos e valores. Nenhum campo aceita conteúdo de cliente, conversa, CPF, e-mail ou telefone — '
+    'Só métrica agregada: nome do agente/processo/equipe, contagens, minutos e valores. Nenhum campo aceita conteúdo de cliente, conversa, CPF, e-mail ou telefone, '
     + 'o código recusa texto com esses padrões e a exportação descarta campos desconhecidos. Tudo fica neste aparelho (localStorage); nada é enviado a servidor. '
     + 'A versão multi-equipe demonstrável é local; contas multi-tenant com autenticação são evolução documentada, não fingida.'));
   frag.appendChild(el('h2', null, 'Limites honestos'));
   frag.appendChild(el('p', null,
-    'Hora liberada vale o custo/hora declarado — se a hora liberada não vira trabalho útil, o retorno é contábil, não caixa. Qualidade (erro que escapa da revisão) entra pelo tempo de revisão e pelo retrabalho que você registrar; '
+    'Hora liberada vale o custo/hora declarado, se a hora liberada não vira trabalho útil, o retorno é contábil, não caixa. Qualidade (erro que escapa da revisão) entra pelo tempo de revisão e pelo retrabalho que você registrar; '
     + 'este painel não audita a saída do agente. Baseline honesta é pré-requisito: inflar o “antes” infla o retorno.'));
   return frag;
 }
