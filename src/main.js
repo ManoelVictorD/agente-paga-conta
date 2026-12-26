@@ -428,6 +428,11 @@ function renderizar() {
   const hash = location.hash || '#/';
   if (hash === '#app') return; // skip link: so move o foco, nao e rota
   app.replaceChildren();
+  document.title = hash.startsWith('#/agente/')
+    ? 'Detalhe do agente: Agente Paga Conta'
+    : hash === '#/metodo'
+      ? 'Método do cálculo: Agente Paga Conta'
+      : 'Agente Paga Conta: o agente de IA paga a própria conta?';
   if (hash.startsWith('#/agente/')) {
     app.appendChild(vistaAgente(decodeURIComponent(hash.slice('#/agente/'.length))));
   } else if (hash === '#/metodo') {

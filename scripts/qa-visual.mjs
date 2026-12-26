@@ -139,7 +139,7 @@ try {
     for (const padrao of cfg.estados.bloquear) {
       await page.route(new RegExp(padrao), (route) => route.abort());
     }
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => {});
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => { /* script principal abortado de propósito: a navegação pode não concluir e o skeleton é o alvo */ });
     await page.waitForTimeout(600);
     const carregando = await page.evaluate(() => {
       const el = document.querySelector('[data-estado="carregando"]');

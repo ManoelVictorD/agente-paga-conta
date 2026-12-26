@@ -92,3 +92,33 @@ Operacao: procedimento em [RUNBOOK.md](RUNBOOK.md) (ESP-20, 2026-12-23).
   carregada fora de import (leitura do arquivo em `node_modules` ou
   `requireTools`), uso real que o knip não enxerga. Nenhum achado foi
   silenciado sem justificativa e o gate não foi enfraquecido.
+
+## Passada de 2026-12-26, ESP-15 a ESP-21
+
+A pergunta do produto é se o agente de IA paga a própria conta; a
+passada conferiu se a página responde isso sem tropeçar no básico.
+
+- ESP-15, imagem responsiva: N/A. Nenhuma imagem de conteúdo entra na
+  página; o fundo é gradiente em CSS e os raster são ícones e
+  capturas do manifesto. Sem elemento de imagem, não há srcset.
+- ESP-16, título por vista: PASSA com correção. Painel, método e
+  detalhe do agente são rotas por hash e dividiam o mesmo título;
+  renderizar agora atualiza document.title por vista, mantendo o
+  título principal na entrada.
+- ESP-17, exceção capturada: PASSA com correção. Varredura executada;
+  a navegação do QA visual que aborta o script de propósito falhava
+  calada e ganhou a justificativa no catch. Os blocos de
+  armazenamento já declaravam seguir em memória sem quebrar.
+- ESP-18, variáveis de ambiente: PASSA com correção. `.env.example`
+  novo registra CHROME_PATH, CHROMIUM_EXECUTABLE e o CI da
+  plataforma, únicas leituras do código, todas de script de QA.
+- ESP-19, revisão de dependência: PASSA. Job dependency-review no
+  ci.yml, só em pull request, SHA completo no actions.lock, corte em
+  severidade alta para dependência nova ou atualizada.
+- ESP-20, alerta acionável: PASSA com correção. O SLO passou a
+  separar issue de chamado: página fora ou veredito errado
+  reproduzível, com rollback ou correção nomeados, é o que chama
+  uma pessoa.
+- ESP-21, esquema de treino e serviço: N/A. O agente aqui é conta
+  determinística de custo e receita, sem modelo treinado nem serviço
+  de inferência por trás.
