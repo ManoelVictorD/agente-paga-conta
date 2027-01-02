@@ -13,3 +13,7 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+
+## Fronteira do artigo 44, 2027-01-02
+
+Metrica agregada de agente digitada pela propria PME, guardada cifrada no aparelho; sem dado pessoal de terceiro e sem controlador neste fluxo, o artigo 44 e N/A nomeado em 2027-01-02. Se um dia houver sincronizacao com dado de cliente, a avaliacao por operacao entra antes do lancamento.

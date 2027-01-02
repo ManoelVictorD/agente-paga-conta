@@ -122,3 +122,32 @@ passada conferiu se a página responde isso sem tropeçar no básico.
 - ESP-21, esquema de treino e serviço: N/A. O agente aqui é conta
   determinística de custo e receita, sem modelo treinado nem serviço
   de inferência por trás.
+
+## Passada ESP-08 a ESP-14 de 2027-01-02, praticas da A208
+
+Base conferida antes de mexer: HEAD 2234b414838a6890e8ce1ee73c2e297a160050f4. A calculadora de retorno
+de agente foi relida na superficie real, do cofre cifrado ao veredito
+de escalar, manter ou cortar.
+
+- ESP-08 desktop: N/A nomeado. Nenhum Electron, nenhuma janela
+  empacotada e nenhum download iniciado por aplicativo de mesa; a
+  entrega e pagina no navegador e o relatorio sai como arquivo que a
+  propria pessoa salva.
+- ESP-09 IoT: N/A nomeado. Nao ha aparelho, sensor nem firmware
+  neste produto; execucao, licenca e hora de revisao sao numeros
+  digitados pela PME.
+- ESP-10 SRE: PASSA. O modo degradado da pagina publicada entrou em
+  `docs/SLO.md`: sem armazenamento ou com dado velho, a conta segue
+  com o mes em memoria e o veredito marcado como parcial.
+- ESP-11 ofensiva: N/A nomeado. Sem conta, sem senha e sem cookie de
+  sessao nao existe identificador para fixar antes da entrada; o
+  cofre local guarda texto cifrado, nao sessao.
+- ESP-12 AppSec: PASSA. `docs/REUSO-SOFTWARE.md` registra o que foi
+  reaproveitado de terceiros, inclusive WebCrypto do navegador para
+  AES-GCM em vez de criptografia caseira, com SBOM e Dependabot.
+- ESP-13 LGPD: N/A nomeado. Ferramenta local, metrica agregada da
+  propria empresa e nenhum dado pessoal de terceiro tratado por
+  controlador; a fronteira ficou no `PRIVACY.md`.
+- ESP-14 QA: PASSA. `tests/cobertura-instrucoes-a208.test.js`
+  exercita cada instrucao de `vereditoDe` e `execucoesEquilibrio`,
+  com inventario no cabecalho do teste.
